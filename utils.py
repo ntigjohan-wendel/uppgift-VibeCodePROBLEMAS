@@ -5,10 +5,13 @@ def safe_init(exit_callback: function):
     EXIT_CALLBACK = exit_callback
 
 # Wraps input(), invokes specified callback on exit.
-def safe_input(text: str, exit_callback: function = EXIT_CALLBACK) -> tuple[str, bool]:
+def safe_input(text: str, exit_callback: function = EXIT_CALLBACK) -> str | None:
     try:
-        return (input(text), False)
+        inp = input(text)
     except KeyboardInterrupt:
         if exit_callback != None:
+            print(f"Called {exit_callback}") # TODO: infer EXIT_CALLBACK
             exit_callback()
-        return ("", True)
+        return
+    else:
+        return inp

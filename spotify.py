@@ -28,6 +28,7 @@ rabattkoder = {
 
 def onClose():
     print("ADMIN PANEL v0.1 stängdes.")
+    exit()
 
 def validera_ny_användare(namn: str, ålder: int):
     # TODO: Kasta ValueError om namn är tomt eller ålder < 13
